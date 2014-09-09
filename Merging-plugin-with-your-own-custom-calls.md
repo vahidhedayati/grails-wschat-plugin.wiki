@@ -14,8 +14,6 @@ def userService
 			session.wschatuser=chatuser
 
 	def dbSupport=grailsApplication.config.wschat.dbsupport ?: 'yes'
-            chatuser=chatuser.trim().replace(' ', '_').replace('.', '_')
-            session.wschatuser=chatuser
 			def dbrooms
 			if (dbSupport.toString().toLowerCase().equals('yes')) {
 				dbrooms=ChatRoomList?.findAll()*.room.unique()
@@ -30,7 +28,7 @@ def userService
 			
 			session.wschatroom=room
 
-			render (plugin: 'wschat', view : '/wsChat/chat', model: [chatuser:chatuser, chatTitle:chatTitle,chatHeader:chatHeader, now:new Date(),hostname:hostname])
+			render (plugin: 'wschat', view : '/wsChat/chat', model: [chatuser:chatuser, chatTitle:chatTitle,chatHeader:chatHeader, now:new Date(),hostname:hostname, room:room])
 		}else{
 			render "You must be logged in to use this feature"
 		}
