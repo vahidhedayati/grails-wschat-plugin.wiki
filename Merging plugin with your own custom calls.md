@@ -4,36 +4,32 @@ Since 0.15 a few new additions made - firstly you should attempt to match what t
 class ChatterController {
 def userService
 
-    def myindex() { 
+       def index() { 
 		if (session.user) {
 			def chatTitle=grailsApplication?.config?.wschat.title ?: 'Grails Websocket Chat'
 			def chatHeader=grailsApplication?.config?.wschat.heading ?: 'Grails websocket chat'
 			def hostname=grailsApplication?.config?.wschat.hostname ?: 'localhost:8080'
+			def showtitle=grailsApplication.config.wschat.showtitle ?: 'yes'
 			def chatuser=userService.returnRealUser(session.user)
-			chatuser=chatuser.trim().replace(' ', '_').replace('.', '_')
-			session.wschatuser=chatuser
-
-	def dbSupport=grailsApplication.config.wschat.dbsupport ?: 'yes'
+			def dbSupport=grailsApplication.config.wschat.dbsupport ?: 'yes'
+            chatuser=chatuser.trim().replace(' ', '_').replace('.', '_')
+            session.wschatuser=chatuser
 			def dbrooms
+			def room=grailsApplication.config.wschat.rooms[0]
 			if (dbSupport.toString().toLowerCase().equals('yes')) {
-				dbrooms=ChatRoomList?.findAll()*.room.unique()
+				dbrooms=ChatRoomList?.get(0)?.room
 			}
-			def room=grailsApplication.config.wschat.rooms
-			if (!room && dbrooms) {
+			if (dbrooms) {
 				room=dbrooms
 			} else if (!room && !dbrooms) {
-				room=['wschat']
+				room='wschat'
 			}
-			
-			
 			session.wschatroom=room
-
-			render (plugin: 'wschat', view : '/wsChat/chat', model: [chatuser:chatuser, chatTitle:chatTitle,chatHeader:chatHeader, now:new Date(),hostname:hostname, room:room])
+			render (plugin: 'wschat', view : '/wsChat/chat', model: [dbsupport:dbSupport.toLowerCase() , showtitle:showtitle.toLowerCase(), room:room, chatuser:chatuser, chatTitle:chatTitle,chatHeader:chatHeader, now:new Date(),hostname:hostname])
 		}else{
-			render "You must be logged in to use this feature"
+			flash.message="You must be logged in to use this feature"
 		}
 	}
-}
 ```
 
 In this controller I have defined the actual values I wish to pass to the plugin, and defined chatuser to go off and look up logged in user, then return their real name for the chat room
