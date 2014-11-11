@@ -35,3 +35,39 @@ to run the STUN server. It is mandatory in order to make the STUN protocol work
 correctly. The machine can have only one physical network interface, but it should
 also have a network alias with an IP address that is different from the one we used
 on the main network interface.
+
+
+Multiple Turn/Stun Configuration items:
+
+```
+{
+ 'iceServers':
+ [ 
+   { 'url': 'stun:stun.l.google.com:19302' },
+   { 'url': 'turn:turn1.myserver.com:12345?transport=udp', 'credential': 'UGJKBJHVYT', 'username': '3214234:32324234'},
+   {'url': 'turn:turn2.myserver.com:12346?transport=tcp','credential': 'HKJUHBHG','username': '23249:98437'}
+ ]
+}
+```
+Stun servers do not have authentication, since there is nothing dangerous or comprising to make a stun server public, it exchanges data between two peers inorder to allow them to connect to each other, consuming very low amount of bandwith.
+
+Turn servers do require authentication and all the traffic between both peers will go through Turn server.
+
+Turn server:
+
+You can download the source codes from 
+```
+https://code.google.com/p/rfc5766-turn-server/
+```
+
+Required libraries:
+```
+mysqlclient-dev, libevent, libmysqlclient-dev, libevent-dev, and libssl-dev
+```
+
+```
+./configure
+make
+make install
+```
+
