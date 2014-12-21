@@ -1,0 +1,114 @@
+# Config.groovy variables required:
+
+Configure properties by adding following to grails-app/conf/Config.groovy under the "wschat" key:
+
+```groovy
+
+
+/*
+* To disable default login page set following
+* session.wschatuser must be set and now simply
+*/
+wschat.disable.login = "yes"
+
+
+/*
+* Your page title
+*/
+wschat.title='Grails Websocket Chat'
+
+
+/* 
+* Your page heading
+*/
+wschat.heading='Grails Websocket Chat'
+
+
+/*
+* This is the most important configuration 
+* in my current version the hostname is being defined by tomcat start up setenv.sh
+* In my tomcat setenv.sh I have
+* HOSTNAME=$(hostname)
+* JAVA_OPTS="$JAVA_OPTS -DSERVERURL=$HOSTNAME"
+*
+* Now as per below the hostname is getting set to this value
+* if not defined wschat will default it localhost:8080
+*
+*/
+wschat.hostname=System.getProperty('SERVERURL')+":8080"
+
+
+/* timeout 
+* 0.10+ feature
+* This is the default timeout value for your chat users.
+* by default it is set to 0 which means indefinite login.
+* If you wish to get user to be timed out if inactive set this to a millisecond value
+*/
+wschat.timeout=0
+wschat.camtimeout=0
+
+/*dbsupport
+* 0.10 +
+* can be set to NO - 
+* this will stop ban/kick add/remove friend features
+* not really played with this myself.
+*/
+wschat.dbsupport='YES'
+
+/*defaultperm
+* this be your chat users being added to db
+* wschat.defaultperm='admin'
+* by default it is set to user if nothing defined
+*/
+wschat.defaultperm='user'
+
+/*rooms
+* this is the list of rooms that user can choose to join
+* if defined it will list them in the default index page
+* if not it will check db room table if not in db either
+* then default wschat room set for all 
+*/
+
+wschat.rooms = ['room1','room2']
+
+
+/*
+* show room heading or not by default it will
+*/
+wschat.showtitle="NO"
+
+
+
+
+/*
+* 1.1+ WEBRTC :
+* STUN SERVER CONFIGURATION
+* Please add a block like this below to your Config.groovy
+*/
+
+stunServers {
+	iceServers=[
+		[url: 'stun:stun.l.google.com:19302']
+	]
+}
+
+
+/* 
+*If you do not set left/join room to a value by default
+* it will log joiners/leavers. You can set the timeout value 
+* by default to 0 to a ms value of your preference if user out/in is quick
+* This may slow down msg being sent..
+* Logleavers sets a log.error to a value of current username room to verify
+* abnormalities in the username (spaces and so forth)
+* by default this is no
+* so set a timeout if you wish which is only worthy if send.leftroom='yes'
+* 
+*/ 
+wschat.left.timeout='1000'
+wschat.send.leftroom='no'
+wschat.logleavers='yes'
+wschat.send.joinroom='no'
+
+
+
+```
