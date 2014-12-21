@@ -1,0 +1,156 @@
+
+# Version info
+```
+1.11 -	wschatClient EndPoint/Services/taglibs added (to be released soon)
+
+1.10-SNAPSHOT - Back to synchronizedSet again, removed iterator calls and called .each instead,
+				Tidy up of nested loop call of sendusers.
+				 
+1.10 - As a result of 1.9 webcam was broken, function moved to chatUtils.
+	 	chatroomUsers and camsessions change from Set to Collection.
+	 	synchronized added around all iterators.
+	 	 
+1.9	- Moved code out of extended class to Grails services. 
+
+1.8-SNAPSHOT2 : Fancier method user can now enable/disable joiners/leavers in their config.groovy
+
+1.8-SNAPSHOT1 : commented out leavers send block
+1.8-SNAPSHOT : https://github.com/vahidhedayati/grails-wschat-plugin/issues/3
+1.8 -	Added withTransaction to all DB calls, to fix issue with 2.4.4 apps. 
+		Added some wrappers to enable backward compatibility for hibernate to BuildConfig/DataSource.
+		
+1.7 -	Issue with 1.6 in prod - a fix put in for 1.7
+
+1.6 -	Tidy up - removal of Holders.config - removed _Events.groovy listener added to plugin descriptor.
+
+1.5 - 	Minor stuff - disabled extra dependencies, fixed 
+		chat message double echos for user sending msg.
+		
+1.4 - 	TicTacToe gsp pages causing issues - removed until I have
+		some time to port it over.
+1.3	-	uivideobox issues in 1.2 with reload page - fixed. Media disconnects upon user pressing X.
+		So potential other streams should continue to work.
+		Tidy up of various JS methods/calls.
+		
+1.2 -	Issues in 1.1 with private messaging - fixed
+		2 close buttons added to PM boxes.
+		Dark black or first X will hide PM.
+		Last on the right or white X removes PM box and its content.
+		This is useful if user enables cam, using this close method upon next
+		- PM Play button to watch cam/webrtc is shown.
+		For now given up attempts to unload getUserMedia upon closing ui.videobox
+		hack added to jquery.ui.videobox Line 162 to window reload in order to cut off
+		any user media. This now means if user cuts off own cam any cams viewed 
+		will be lost since page is reloaded.
+		
+		
+1.1 - 	Tidy up of rushed out 1.0 release - stun server introduced as config override.
+		Fixed up enable rtc/webcam to broadcast correct type.
+		Friend/user can now choose correct mode as per broadcast method webcam/webrtc.
+		Issues with camuser/camusername logic fixed.
+		
+1.0 -	Managed to get webrtc now working. User can enable older webcam method or
+		enable webrtc where audio/video streaming happens using html5 webrtc via 
+		websockets to exchange SDP information.
+		On this specific release the stun server will be defaulted 
+		to :stun.l.google.com:19302 (found in client.js work of Felix Hagspiel)
+		On the next release I want to give this configuration over to enduser
+		
+		
+0.23 -  Tidy up - hope nothing breaks.
+0.22 -	Issue with send pm on user sending pm. It send pm but displayed username as msg -fixed.
+		Lots of issues around viewing webcam - clashing with ui.chatbox - a hack has been put in,
+		read known issues above.
+		Video play button now only appears in the pm box if remote user has cam enabled.
+		This loads up two types of chat boxes one with the new style buttons if the user has a cam,
+		standard chatbox if no cam - this needs more work really a big mess.
+		Multiple requests to view the same cam should no longer happen. 
+		I think pm/video is now functioning without issues, can start to focus on audio for 0.23.
+		
+0.21 -	Got a bit messy - need a clean up soon. Changes are:
+		Webcam view/send now moved within page so ui.chatbox extended and ui.videobox created.
+		ui.chatbox changed now includes play button - this needs a tidy up should not show when no cam.
+		new taglib call added documented above.
+		calls to controller from index page was not working in production - tidy up of gsp/calls.
+0.20 -	Issues with PM introduced in 0.19 tidy up - now fixed.
+
+0.19 - 	Webcam fixed working/tested in firefox/chrome. Both show camera from either 
+		broadcasting. stopped user logging on twice into chat.
+		Webcam support functional
+		
+0.18 - 	Rooms added, configurable via Config.groovy +/or Database - which admin 
+		can do via front end.
+		Webcam support added - using websockets and html5 getUserMedia. 
+		Although very flakey - 
+		seems to send/receive on chrome. Can send on firefox and be recieved on 
+		Chrome clients. 
+		
+0.17 - 	Issue with profiles/birthDate fixed (tested under mysql). pluginbuddy ver updated.
+		dbsupport check added around all DB calls in endpoint.
+
+0.16 - 	Appears to be issues with pluginbuddy returning resources - returns assets fine..
+
+0.15 -	Changed session.user to session.wschatuser - to stop any conflicts with 	
+		existing application session information.
+		Documentation on custom calls updated in wiki to show how to use 
+		session.wschatuser since this is now a requirement in order to use profile 
+		features.
+		Dot/Space seperated usernames changed to _  before setting wschatuser 
+		session value to ensure chatuser matches what further checks expect.
+		
+0.14 - 	Bug fixes. new videos. 
+
+0.13 -	User profile modalbox feature added.
+		User can upload many images which appears on their profile. 
+		(Last 5 uploaded shown)
+		
+0.12 - 	modalbox added with admin menu addition to each user hover options.
+		Banning user pops open modalbox where you define the period as admin to 
+		ban end user for. 
+		Ban/Kick users added as additional drop downs to admin users.
+		 
+0.11 -	DBsupport by default turned on 
+		Tidy up of javascript call created new wschat.js
+		Tidy up of friends/block list wrapped around dbcheck on endpoint.
+		
+0.10 - 	MaxIdleTimeout value defined in overrides as timeout,
+		by default endless chat users connections
+		DB tables added, user can now:
+		Block/unblock another user from pms.
+		Add/remove a friend
+		Admin privilages added. - /kickuser username as admin will kick out user
+			 
+
+0.9 - 	Tidy up of gsp pages - added pluginbuddy - cleaned up gsp display calls 
+		for backwards compatibility.
+		revisit of css for chat area which was not working well
+		Last version of basic chat with no DB relations.
+		
+0.8 - 	Tidy up - removed html generation from EndPoint.
+		Html generated within javascript parsing json values.
+		Removed unnecessary js file.
+		 
+0.7 - 	Basic chat with private messaging using jquery-ui.chat popups now fully 
+		functional. 
+		Issue with long sentences in main room extending room width fixed.
+		Issue with pop ups closed not re-opening fixed.
+		Issue with multiple PM's overlapping - fixed.
+		
+		
+0.6 -	Issues with pm boxes showing wrong name on response - fixed. 
+		clicking send will no longer repeat sending blank response.
+		Leave broadcasts not working fixed.
+		logins with a space changed to underscore to allow javascript div calls
+		html encoding added to user input so that it does not update page with raw html.
+		Spaces between pm boxes dabbled not fixed yet..
+		 
+0.5 - 	Local tests for pm on 0.4 was working :( unsure why not via plugin
+
+0.4 - 	Private message in pop up boxes using jquery-ui.chatbox. Still needs work on further releases.
+
+0.3 - 	Private messaging added:  EITHER /pm username,message |  OR /pm username message
+		Users list converted from textarea to html div element - easier to set up 
+		functions to interact with users logged in. i.e. to create links to pm etc..
+
+0.2	- 	Tidy up of javascript - additional checks enter auto submit - 	
+```
