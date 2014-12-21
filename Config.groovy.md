@@ -109,6 +109,13 @@ wschat.send.leftroom='no'
 wschat.logleavers='yes'
 wschat.send.joinroom='no'
 
+/*
+* On next release used for chatClient feature.
+* by default treated as false
+* puts values in synchronized HashMap Set 
+* 
+*/
+wschat.storeForFrontEnd=true
 
 
 ```
