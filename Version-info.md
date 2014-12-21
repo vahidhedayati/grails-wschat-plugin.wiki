@@ -1,7 +1,8 @@
 
 # Version info
 ```
-1.11 -	wschatClient EndPoint/Services/taglibs added (to be released soon)
+1.11 -	wschatClient EndPoint/Services/taglibs added, includes documentation + videos
+        Added theme changing buttons and functionality to _chat.gsp
 
 1.10-SNAPSHOT - Back to synchronizedSet again, removed iterator calls and called .each instead,
 				Tidy up of nested loop call of sendusers.
