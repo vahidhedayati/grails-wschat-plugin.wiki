@@ -217,7 +217,8 @@ I have overriden the processAct, this is where within plugin it has matched an a
 
 
 
-Alternative method:
+Alternative method coming soon in next release:
+```
 <chat:clientWsConnect
 user="randomUser2" 
 sendType = "event"
@@ -226,3 +227,4 @@ context = "some_Context"
 jsonData = "${myJson }"
 aUsers = "['cc']"
 />
+```
