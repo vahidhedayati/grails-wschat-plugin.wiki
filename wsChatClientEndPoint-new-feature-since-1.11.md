@@ -1,3 +1,6 @@
+### TO BE UPDATED _ NEW FEATURES AND CHANGES TO ALL THIS
+
+
 If you have watched the last video Video: WsChatClintEndPoint Client/Server Messaging via chat client API, the process explains how values where processed all on back end. To get around this I have implemented an interface to store messages for clients/slaves:
 
 In your config.groovy set this to true:
@@ -210,3 +213,16 @@ public  class MyChatClientService extends WsChatClientService {
 ```
 
 I have overriden the processAct, this is where within plugin it has matched an action to actionMap provided within the call. I went through a lot of work to separate this functionality from deep within messageHandler  back into clientEndPoint and finally into a service now allowing you to expand on what you wish to really do with your defined maps. So to give an example. https://github.com/vahidhedayati/testwschat refer to this project for examples used here.
+
+
+
+
+Alternative method:
+<chat:clientWsConnect
+user="randomUser2" 
+sendType = "event"
+event = "some_Event" 
+context = "some_Context" 
+jsonData = "${myJson }"
+aUsers = "['cc']"
+/>
