@@ -1,6 +1,10 @@
 
 # Version info
 ```
+1.11-SNAPSHOT4 : WebRTC Screen sharing now available - works only on chrome - no extra plugins required.
+                 Enhancements needed to make it full screen etc.
+                 Quite a few bugs around webcams/profiles all fixed.
+    
 1.11-SNAPSHOT3 : Issue with snapshot-1 did not close javascript tag in gsp. Thanks to MoniMan.
 
 1.11-SNAPSHOT2 : Fixed/completed client/server from frontend websocket+backend overrides + video released
