@@ -115,7 +115,12 @@ wschat.send.joinroom='no'
 * puts values in synchronized HashMap Set 
 * 
 */
-wschat.storeForFrontEnd=true
+wschat.storeForFrontEnd=false
 
+/*
+* frontend client tag lib default naming convention
+* for front end it will end with by default _frontend
+*/
+config.frontenduser='_frontend'
 
 ```
