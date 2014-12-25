@@ -7,14 +7,14 @@ session.wschatuser
 ```
 with your logged in username.
 
-
+ Config.groovy value - now that default page asking for username no longer works
+````
 /*
 * To disable default login page set following
 * session.wschatuser must be set and now simply
-* Config.groovy value - now that default page asking for username no longer works
 */
 wschat.disable.login = "yes"
-
+```
 
 
 Then access chat by going to 
