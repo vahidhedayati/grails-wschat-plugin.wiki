@@ -1,6 +1,18 @@
 
 # Version info
 ```
+1.11-SNAPSHOT3 : Issue with snapshot-1 did not close javascript tag in gsp. Thanks to MoniMan.
+
+1.11-SNAPSHOT2 : Fixed/completed client/server from frontend websocket+backend overrides + video released
+                 Derived from conversation in : https://github.com/vahidhedayati/grails-wschat-plugin/issues/3
+                 A big thank you Victor Terra Ferrão for all of his contributions to this release.
+                 I have reused a load of his code to make new clientwebsocket service.
+
+
+1.11-SNAPSHOT1 : Added feature to disable appName from config.groovy
+
+1.11-SNAPSHOT : basic functionality for websocket from backend to frontend call
+
 1.11 -	wschatClient EndPoint/Services/taglibs added, includes documentation + videos
         Added theme changing buttons and functionality to _chat.gsp
 
