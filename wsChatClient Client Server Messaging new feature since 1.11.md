@@ -51,6 +51,7 @@ receivers = "['eventUser2', 'cc']"
 ```
 
 Receiver: (Slave or Client)
+```
 <chat:clientWsConnect
 user="eventUser2"
 frontenduser="true"
