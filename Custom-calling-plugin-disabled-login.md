@@ -4,8 +4,10 @@ If you have disabled login as per configuration below, you must set
  
 ```gsp
 session.wschatuser
+session.wschatroom
 ```
-with your logged in username.
+
+with your logged in username and predfined room.
 
  Config.groovy value - now that default page asking for username no longer works
 ````
