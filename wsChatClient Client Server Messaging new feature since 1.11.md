@@ -97,6 +97,130 @@ actionMap="['performed_task_1': 'do_task_2', 'performed_task_2': 'do_task_3', 'p
 />
 ```
 
+#### Overriding frontend actions:
+[_process.gsp](https://github.com/vahidhedayati/grails-wschat-plugin/blob/master/grails-app/views/wsChat/_process.gsp)
+Copy raw content of this file into your own application as a gsp template so _myprocess.gsp in some folder.
+In your taglib calls above add:
+```
+template="/path/to/new/template/myprocess"
+```
+
+Change what needs to change in the javascript world of your websocket connection.
+
+
+### Overriding plugin actionMap processor:
+
+[WsClientProcessService.groovy](https://github.com/vahidhedayati/grails-wschat-plugin/blob/master/grails-app/services/grails/plugin/wschat/client/WsClientProcessService.groovy)
+
+Within your application grails-app/conf/spring/resources.groovy:
+```
+import grails.plugin.wschat.myclient.MyChatClientService
+
+
+// Place your Spring DSL code here
+beans = {
+	wsChatClientService(MyChatClientService)
+}
+
+```
+
+Within your application grails-app/services/grails/plugin/wschat/myclient/MyChatClientService.groovy:
+```
+package grails.plugin.wschat.myclient
+
+import grails.plugin.wschat.client.WsChatClientService
+
+import javax.websocket.Session
+
+
+
+public  class MyChatClientService extends WsChatClientService {
+        @Override
+        public void processResponse(Session userSession, String message) {
+         // Copy and paste all of its content and modify append what you need
+        }
+
+        // In below example the println's have been enabled 
+
+	@Override
+	public void processAct(String user, boolean pm,String actionthis, String sendThis,
+			String divId, String msgFrom, boolean strictMode, boolean masterNode) {
+			Session userSession=wsChatUserService.usersSession(user)
+			
+		String username = userSession.userProperties.get("username") as String
+		
+		String addon="[PROCESS]"
+		
+		def myMap=[pm:pm, actionThis: actionthis, sendThis: sendThis, divId:divId,
+			msgFrom:msgFrom, strictMode:strictMode, masterNode:masterNode ]
+
+		if (masterNode) {
+			addon="[PROCESSED]"
+			if (saveClients) {
+				clientMaster.add(myMap)
+			}
+		}else{
+			if (saveClients) {
+				clientSlave.add(myMap)
+			}
+		}
+		
+		
+		
+		
+		/* SETTING CUSTOM ACTION*/
+		if (masterNode) {
+			if (actionthis== 'do_task_1') {
+				// TODO something on master node that has mappings to do_task_1
+				println "something on master node that has mappings to do_task_1 TASK1"
+			}else if (actionthis== 'do_task_2') {
+				// TODO something on master node that has mappings to do_task_2
+				println "something on master node that has mappings to do_task_2 TASK2"
+			}else if (actionthis== 'do_task_3') {
+				// TODO something on master node that has mappings to do_task_3
+				println "something on master node that has mappings to do_task_3 TASK3"
+			}
+		}
+
+		
+		
+		/*
+		 * Fancy block to not start client transmission 
+		 * until it finds its own name _frontend logged in
+		 *  This way server/client transaction can happen with no issues
+		 */
+		
+		if ( masterNode == false ) {
+			boolean found = wsChatUserService.findUser(user+frontend)
+			int counter=0
+			if (found==false) {
+				while (found==false && (counter < 3) ) {
+					sleep(600)
+					found = wsChatUserService.findUser(user+frontend)
+					counter++
+				}
+			}
+		}
+		
+		//println " ${msgFrom} ${sendThis}"
+		
+		if (pm) {
+			//if (strictMode==false) {
+			//chatClientListenerService.sendMessage(userSession, "${addon}${sendThis}")
+			//}
+			chatClientListenerService.sendPM(userSession,msgFrom,sendThis)
+		}else{
+			//chatClientListenerService.sendMessage(userSession, "${addon}${sendThis}")
+			if (strictMode==false) {
+				chatClientListenerService.sendMessage(userSession, "${addon}${sendThis}")
+			}	
+		}
+	}
+```
+
+I have overriden the processAct, this is where within plugin it has matched an action to actionMap provided within the call. I went through a lot of work to separate this functionality from deep within messageHandler  back into clientEndPoint and finally into a service now allowing you to expand on what you wish to really do with your defined maps. So to give an example. https://github.com/vahidhedayati/testwschat refer to this project for examples used here.
+
+
 
 #### clientConnect Polling method:
 If you have watched the last video Video: WsChatClintEndPoint Client/Server Messaging via chat client API, the process explains how values where processed all on back end. To get around this I have implemented an interface to store messages for clients/slaves:
@@ -238,112 +362,3 @@ autodisco="true"
 masterNode="false"
 />
 ```
-
-### Overriding plugin actionMap processor:
-Within your application grails-app/conf/spring/resources.groovy:
-```
-import grails.plugin.wschat.myclient.MyChatClientService
-
-
-// Place your Spring DSL code here
-beans = {
-	wsChatClientService(MyChatClientService)
-}
-
-```
-
-Within your application grails-app/services/grails/plugin/wschat/myclient/MyChatClientService.groovy:
-```
-package grails.plugin.wschat.myclient
-
-import grails.plugin.wschat.client.WsChatClientService
-
-import javax.websocket.Session
-
-
-
-public  class MyChatClientService extends WsChatClientService {
-        @Override
-        public void processResponse(Session userSession, String message) {
-         // Copy and paste all of its content and modify append what you need
-        }
-
-        // In below example the println's have been enabled 
-
-	@Override
-	public void processAct(String user, boolean pm,String actionthis, String sendThis,
-			String divId, String msgFrom, boolean strictMode, boolean masterNode) {
-			Session userSession=wsChatUserService.usersSession(user)
-			
-		String username = userSession.userProperties.get("username") as String
-		
-		String addon="[PROCESS]"
-		
-		def myMap=[pm:pm, actionThis: actionthis, sendThis: sendThis, divId:divId,
-			msgFrom:msgFrom, strictMode:strictMode, masterNode:masterNode ]
-
-		if (masterNode) {
-			addon="[PROCESSED]"
-			if (saveClients) {
-				clientMaster.add(myMap)
-			}
-		}else{
-			if (saveClients) {
-				clientSlave.add(myMap)
-			}
-		}
-		
-		
-		
-		
-		/* SETTING CUSTOM ACTION*/
-		if (masterNode) {
-			if (actionthis== 'do_task_1') {
-				// TODO something on master node that has mappings to do_task_1
-				println "something on master node that has mappings to do_task_1 TASK1"
-			}else if (actionthis== 'do_task_2') {
-				// TODO something on master node that has mappings to do_task_2
-				println "something on master node that has mappings to do_task_2 TASK2"
-			}else if (actionthis== 'do_task_3') {
-				// TODO something on master node that has mappings to do_task_3
-				println "something on master node that has mappings to do_task_3 TASK3"
-			}
-		}
-
-		
-		
-		/*
-		 * Fancy block to not start client transmission 
-		 * until it finds its own name _frontend logged in
-		 *  This way server/client transaction can happen with no issues
-		 */
-		
-		if ( masterNode == false ) {
-			boolean found = wsChatUserService.findUser(user+frontend)
-			int counter=0
-			if (found==false) {
-				while (found==false && (counter < 3) ) {
-					sleep(600)
-					found = wsChatUserService.findUser(user+frontend)
-					counter++
-				}
-			}
-		}
-		
-		//println " ${msgFrom} ${sendThis}"
-		
-		if (pm) {
-			//if (strictMode==false) {
-			//chatClientListenerService.sendMessage(userSession, "${addon}${sendThis}")
-			//}
-			chatClientListenerService.sendPM(userSession,msgFrom,sendThis)
-		}else{
-			//chatClientListenerService.sendMessage(userSession, "${addon}${sendThis}")
-			if (strictMode==false) {
-				chatClientListenerService.sendMessage(userSession, "${addon}${sendThis}")
-			}	
-		}
-	}
-```
-
-I have overriden the processAct, this is where within plugin it has matched an action to actionMap provided within the call. I went through a lot of work to separate this functionality from deep within messageHandler  back into clientEndPoint and finally into a service now allowing you to expand on what you wish to really do with your defined maps. So to give an example. https://github.com/vahidhedayati/testwschat refer to this project for examples used here.
