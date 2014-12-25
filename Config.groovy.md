@@ -121,6 +121,14 @@ wschat.storeForFrontEnd=false
 * frontend client tag lib default naming convention
 * for front end it will end with by default _frontend
 */
-config.frontenduser='_frontend'
+wschat.frontenduser='_frontend'
+
+
+/* 
+* Add application name to websocket calls?
+* http://localhost:8080/yourApp
+* will become : http://localhost:8080/
+*/
+wschat.add.appName='no' 
 
 ```
