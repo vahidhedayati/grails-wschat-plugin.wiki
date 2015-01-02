@@ -131,4 +131,18 @@ wschat.frontenduser='_frontend'
 */
 wschat.add.appName='no' 
 
+/* Persist chat conversation to DB
+*/
+wschat.dbstore=true
+wschat.dbstore_pm_messages=true
+wschat.dbstore_room_messages=true
+//wschat.dbstore_user_messages=true 
+
+/*Messaging debug - email debug*/
+wschat.debug='anyvalue'
+
+/* DB Booking Date
+* used for comparing booked room date against now
+*/
+ config.db.booking ?: "yyyy-MM-dd HH:mm:ss"
 ```
