@@ -19,3 +19,17 @@ If you wanted you could just call :
  	<chat:connect chatuser="${chatuser}"/>
 ```
 Above would go through your logics and assign default room to the user.
+
+### Full input for taglib:
+
+Where profile can be any or all those values:
+```gsp
+<chat:connect 
+
+chatuser="${chatuser}"
+room="your_room"
+template="/path/to/override/plugin/template/file"
+
+profile="[email: 'something@domain.com', firstName:firstName, middleName:middleName, lastName:lastName, age:age, birthDate:birthDate, wage:wage, email:email, homePage:homePage, martialStatus:martialStatus, children:children , gender:"Male/Female"]"
+
+```
