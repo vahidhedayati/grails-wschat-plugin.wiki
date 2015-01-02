@@ -1,3 +1,13 @@
+
+As an administrator you will now find a new cog icon by +- room icons, this when triggered will open and show a drop down of two additional features.
+
+#View users:
+ 
+This in short allows you to search / find users store on DB, more features such as barring email/user is required.
+
+#Booking a conference :
+
+
 This option took a while due to UI requirements, a modal box that provides a jquery ajax driven page that acts quite similar to a responsive angularJs built page.
 
 In short set a name then start typing username, if found a drop down auto complete is provided, once it is selected or typed, it looks up user. If found and has email it will add email as a checkbox and empty field for you to add other participants, If user found no email a secondary modal can be triggered to add email which upon submission + success of email found added to list. If not found at all a secondary modal can be triggered to add user/email. Upon submission final check to ensure user exists+email and added as check box. Repeat this as much as required.
