@@ -144,5 +144,11 @@ wschat.debug='anyvalue'
 /* DB Booking Date
 * used for comparing booked room date against now
 */
- config.db.booking ?: "yyyy-MM-dd HH:mm:ss"
+ wschat.db.booking ?: "yyyy-MM-dd HH:mm:ss"
+
+
+/*Offline Messages: Private messages persisted for next login?
+*/
+wschat.offline_pm=true
+
 ```
