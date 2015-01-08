@@ -1,7 +1,19 @@
 
 # Version info
 ```
-1.11-SNAPSHOT4 : WebRTC Screen sharing now available - works only on chrome - no extra plugins required.
+1.14           : Issue with user logout, throwing stack trace and not updating user list. Fixed.
+
+1.13-SNAPSHOT2 : Added extra config.groovy option : wschat.send.userList='no'
+
+1.13-SNAPSHOT1 : Issue with wschat.add.appName='no', not being passed via main controller call
+ 
+1.13           : Release of friends list and offline messaging feature.
+
+1.12           : Chat room bookings for multiple participants
+                 Persist messages to DB override config required
+
+1.11-SNAPSHOT4 : WebRTC Screen sharing now available - works only on chrome - no extra 
+                 plugins required.
                  Enhancements needed to make it full screen etc.
                  Quite a few bugs around webcams/profiles all fixed.
     
