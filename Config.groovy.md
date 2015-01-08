@@ -151,4 +151,7 @@ wschat.debug='anyvalue'
 */
 wschat.offline_pm=true
 
+
+/* send users list - by default it is yes*/
+wschat.send.userList='no'
 ```
