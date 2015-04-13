@@ -1,6 +1,15 @@
 
 # Version info
 ```
+
+1.15           : Removal of interfaces - moved interface configuration items into wschatConfService
+                 Broken javascript for friends_av - friends who had webcam on would disappear off the list
+                 - fixed
+
+1.14-SNAPSHOT1 : debug options added to configuration - end user can enable debugging by enabling option
+
+1.14-SNAPSHOT : wschat.send.userList='no added - so no users sent 
+
 1.14           : Issue with user logout, throwing stack trace and not updating user list. Fixed.
 
 1.13-SNAPSHOT2 : Added extra config.groovy option : wschat.send.userList='no'
