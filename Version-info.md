@@ -2,6 +2,8 @@
 # Version info
 ```
 
+1.16           : Changed from Sets to concurrenthashMaps. Reintroduction of interfaces for concurrentHashMap.
+
 1.15           : Removal of interfaces - moved interface configuration items into wschatConfService
                  Broken javascript for friends_av - friends who had webcam on would disappear off the list
                  - fixed
