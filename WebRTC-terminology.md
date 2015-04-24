@@ -1,5 +1,11 @@
 The following information was in **WebRTC BluePrints book** and was the best explaination for the terminologies:
 
+**Session Traversal Utilities for NAT (STUN) **
+
+**Traversal Using Relay NAT (TURN) **
+
+
+
 **SDP : Session Description Protocol**
 
 SDP is an important part of the WebRTC stack. It is used to negotiate on-session/media options while establishing a peer connection.
