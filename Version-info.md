@@ -1,6 +1,12 @@
 
 # Version info
 ```
+1.17-SNAPSHOT  : Issue with webcam/av functionality since 1.16 new hashMap had wrong value for user.
+                 Added media streaming support but since it is giving me issues have not made it 
+                 available as an option. wschat/sendmedia?room=masteruser but not working        
+
+1.17           : Added file sharing functionality, which users websockets/webrtc to let users send files.
+                 wschat/sendfile?room=masteruser which gets wrapped in jqurey-ui-videobox
 
 1.16           : Changed from Sets to concurrenthashMaps. Reintroduction of interfaces for concurrentHashMap.
 
