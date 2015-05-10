@@ -1,6 +1,31 @@
 
 # Version info
 ```
+
+1.18                Issue with loadAdmin options - first hit to page caused an error
+                    userSession.setMaxBinaryMessageBufferSize(1024*512)
+		    userSession.setMaxTextMessageBufferSize(1000000)
+                    values set correctly in wsCam - under grails 3 was causing heap dumps
+                    with experimental values put in previously
+
+
+1.17-SNAPSHOT1      Mediastreaming enabled but has not worked for me personally, might do for someone else. 
+                    Only supports .webm files.
+                    firefox
+                    about:config
+                    media.mediasource.enabled = true
+
+                    screen casting for Chrome
+                    chrome://flags
+                    enable screen capture support in getusermedia()
+                    HTTPS is MANDATORY for screen casting
+                    Chrome will ask 'Do you want <web site name> to share your screen? - say YES
+                    firefox show what shared by chrome but FF doesn't share crseen itself 
+                    (transmits just video from cam)
+                    Or run
+                    chromium-browser --allow-http-screen-capture --enable-usermedia-screen-capturing
+
+
 1.17-SNAPSHOT  : Issue with webcam/av functionality since 1.16 new hashMap had wrong value for user.
                  Added media streaming support but since it is giving me issues have not made it 
                  available as an option. wschat/sendmedia?room=masteruser but not working        
