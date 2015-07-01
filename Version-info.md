@@ -2,6 +2,11 @@
 # Version info
 ```
 
+1.18-SNAPSHOT1      Added usermenujs="something.js" and wschatjs="somethingelse.js" as an input featuer
+                    for <chat:connect call. usermenujs is actually processMessage function of websockets
+                    and most of which is the chat menu that end users see/control.
+                    https://github.com/vahidhedayati/grails-wschat-plugin/issues/5#issuecomment-117838803
+
 1.18                Issue with loadAdmin options - first hit to page caused an error
                     userSession.setMaxBinaryMessageBufferSize(1024*512)
 		    userSession.setMaxTextMessageBufferSize(1000000)
