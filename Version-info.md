@@ -1,6 +1,12 @@
 
 # Version info
 ```
+1.19                ported over changes put in for 1.19 on grails2, in short js split, gives more control 
+                    over loading bootstrap jquery jquery-ui and you can now call via taglib your own
+                    style of menus. Introduction of validation beans to cut back on repetition.
+
+1.18-SNAPSHOT2      Issues with implementation below, further tidyup to fix actual issue allowing 
+                    customised usermenu.js
 
 1.18-SNAPSHOT1      Added usermenujs="something.js" and wschatjs="somethingelse.js" as an input featuer
                     for <chat:connect call. usermenujs is actually processMessage function of websockets
