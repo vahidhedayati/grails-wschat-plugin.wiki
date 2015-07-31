@@ -1,6 +1,11 @@
 
 # Version info
 ```
+1.20                https://github.com/vahidhedayati/grails-wschat-plugin/issues/7 - Added support for 
+                    multi room login. One user can log in multiple times to different rooms. User can not 
+                    log into a room that their already in.
+                    dbSupport check - removed - no DB no chat this was something I been meaning to remove
+
 1.19                ported over changes put in for 1.19 on grails2, in short js split, gives more control 
                     over loading bootstrap jquery jquery-ui and you can now call via taglib your own
                     style of menus. Introduction of validation beans to cut back on repetition.
