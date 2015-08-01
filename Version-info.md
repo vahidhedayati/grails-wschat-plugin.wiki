@@ -1,6 +1,11 @@
 
 # Version info
 ```
+1.2.1 :  Fixed issue with Friends list with new multi room map.
+         Added TicTacToe Websocket game as a menu option. Although the modalbox pop up messages 
+         does not appear to be working and relates to bootstrap earlier version used which has also
+         been added but needs extra work to get it working better.
+
 1.20                https://github.com/vahidhedayati/grails-wschat-plugin/issues/7 - Added support for 
                     multi room login. One user can log in multiple times to different rooms. User can not 
                     log into a room that their already in.
