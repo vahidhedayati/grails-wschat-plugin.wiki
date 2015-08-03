@@ -1,6 +1,10 @@
 
 # Version info
 ```
+1.2.3 : Further tidyup of groovy tictactoe files, removal of jackson libraries. 
+        Capturing of existing played square and added as modal box alert rather than ending game
+        Fixed webcam feature which appears to been broken for a very long time.
+1.2.2 : Added play again feature to tictactoe, tidyup of some of the existing code for it.
 1.2.1 :  Fixed issue with Friends list with new multi room map.
          Added TicTacToe Websocket game as a menu option. Although the modalbox pop up messages 
          does not appear to be working and relates to bootstrap earlier version used which has also
