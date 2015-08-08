@@ -1,11 +1,22 @@
 Version Information for grails 3:
 
 ```
+3.0.3 / 1.23-SNAPSHOT1  : Added logs to live chat, Added Artificial Inteligence (AI), so that the bot who auto joins the user can answer queries that are then mapped on your application. Added View Live Log requests / logs to the admin menu. (logs view does not appear to pop up/work properly under grails3, maybe its just my test app)
 
-3.0.3 :  Added support for 1 user to be able to login to multiple chat rooms. 
-         The user can not log into a room that their currently logged into.
-         Fixed issue with Friends list with new multi room map.
-         Added TicTacToe Websocket game as a menu option
+
+3.0.3 / 1.23  : Release of LiveChat feature for your grails application, yes now your grails can easily incorporate this plugin feature to allow your customers/clients to have a live chat with your staff. You need minor configuration and when someone wants to chat on any page of your site an email is sent to the group of users and or master user to go and join that user in that specific dynamic chat room.
+
+3.0.3 / 1.122-SNAPSHOT1 : Further tidyup of groovy tictactoe files, removal of jackson libraries. 
+        Capturing of existing played square and added as modal box alert rather than ending game
+        Fixed webcam feature which appears to been broken for a very long time.
+        Added endgame and I wish I hadn't started on it, it doesn't do much at the moment.
+
+3.0.3 / 1.22 : Added play again feature to tictactoe, tidyup of some of the existing code for it.
+
+3.0.3 / 1.21 :  Fixed issue with Friends list with new multi room map.
+         Added TicTacToe Websocket game as a menu option. Although the modalbox pop up messages 
+         does not appear to be working and relates to bootstrap earlier version used which has also
+         been added but needs extra work to get it working better.
          Fixed webcam feature which had been broke for a while
 
 
