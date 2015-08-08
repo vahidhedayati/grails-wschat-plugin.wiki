@@ -7,7 +7,7 @@
 
 3.0.3 / 1.23  : Release of LiveChat feature for your grails application, yes now your grails can easily incorporate this plugin feature to allow your customers/clients to have a live chat with your staff. You need minor configuration and when someone wants to chat on any page of your site an email is sent to the group of users and or master user to go and join that user in that specific dynamic chat room.
 
-3.0.3 / 1.1.22-SNAPSHOT1 : Further tidyup of groovy tictactoe files, removal of jackson libraries. 
+3.0.3 / 1.122-SNAPSHOT1 : Further tidyup of groovy tictactoe files, removal of jackson libraries. 
         Capturing of existing played square and added as modal box alert rather than ending game
         Fixed webcam feature which appears to been broken for a very long time.
         Added endgame and I wish I hadn't started on it, it doesn't do much at the moment.
