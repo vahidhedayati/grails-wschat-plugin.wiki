@@ -1,6 +1,13 @@
 
 # Version info
 ```
+3.0.3 / 1.24-SNAPSHOT1  : Added Chat BOT to main chat rooms, configurable in config.groovy added badWords
+Fixed liveChat issues under grails 3 - actual liveChat email page not working - fixed.
+Fixed liveChat and normal chat user logs that were not appearing under grails 3 (template rather than view rendering was the issue)
+Sorted out issues with chat content scrolling to the bottom.
+
+1.24 : Added Chat Bot to main room - major changes to wsChatProcess service - lots missing now covered in snapshot1.
+
 3.0.3 / 1.23-SNAPSHOT2  : Improved BOT DB query it now looks up entire sentence as it is, then as a like. Finally takes sentence and makes terms per word added to the last so making a larger and larger sentence to match user input and looks up each variant as usual and as a like lookup. All happing in one DB query.
 
 3.0.3 / 1.23-SNAPSHOT1  : Added logs to live chat, Added Artificial Inteligence (AI), so that the bot who auto joins the user can answer queries that are then mapped on your application. Added View Live Log requests / logs to the admin menu. (logs view does not appear to pop up/work properly under grails3, maybe its just my test app)
