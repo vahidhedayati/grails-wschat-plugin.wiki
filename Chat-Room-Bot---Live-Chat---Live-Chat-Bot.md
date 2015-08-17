@@ -56,3 +56,20 @@ wschat.liveChatTitle="My Live chat"
 wschat.liveChatAskName='true'
 wschat.liveChatAskEmail='true'
 ```
+With this all set - upon someone clicking live chat on the page with that taglib call an email is sent, follow the email link to join that user in the chat room to help them. Watch part 7 of the videos above to understand better.
+
+As described in video 8, the customerChatButton is far from secure, for a more secure method build your own button, like this:
+
+```gsp
+<g:if test="${params.chat}">
+        we have params
+        <chat:customerChat user="myuser" />
+</g:if>
+<g:else>
+        <g:form name="something" action="livechat">
+                <g:hiddenField name="chat" value="yes"/>
+                <g:submitButton name="Chat" value="chat"/>
+        </g:form>
+</g:else>
+```
+
