@@ -1,6 +1,15 @@
 Version Information for grails 3:
 
 ```
+3.0.3 / 1.24-SNAPSHOT2 : A few new issues were introduced after adding chat bot to main chat rooms.
+     > User were repeatedly asked for the name/email. This is now fixed.
+     > Previously Entire socket client processing service relied on consistent DB lookups
+     > to verify users/admin.
+     > New chatBotBean introduced and upon first hit of a user/admin their details are rounded up
+     > and stored as bean object and then bound to chatBots Websocket session
+     > This now means major relief for your DB being hammered by chatBot.
+     > Bot simply looks up bean to get required user info
+
 3.0.3 / 1.24-SNAPSHOT1  : Added Chat BOT to main chat rooms, configurable in config.groovy added badWords
 Fixed liveChat issues under grails 3 - actual liveChat email page not working - fixed.
 Fixed liveChat and normal chat user logs that were not appearing under grails 3 (template rather than view rendering was the issue)
