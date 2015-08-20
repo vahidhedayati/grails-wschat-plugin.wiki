@@ -1,6 +1,8 @@
 Version Information for grails 3:
 
 ```
+3.0.3 / 1.24-SNAPSHOT3 : UI - gsp / stylesheet updates. Added navbar items so rooms and users/friend list will appear as toggle buttons under smaller screens i.e. phones.
+
 3.0.3 / 1.24-SNAPSHOT2 : A few new issues were introduced after adding chat bot to main chat rooms.
      > User were repeatedly asked for the name/email. This is now fixed.
      > Previously Entire socket client processing service relied on consistent DB lookups
