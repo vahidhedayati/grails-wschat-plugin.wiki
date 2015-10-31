@@ -81,7 +81,12 @@ As described in video 8, the customerChatButton is far from secure, for a more s
 LiveChat - When live bot connects to end user:
 
 
-At this point you should really ensure the Mail plugin has been configured correctly on your local application. The mail plugin has been installed as part of the wschat plugin but needs configuring locally, since the process will attempt to email site admins (users that have logged in to the site and have been given admin privilages when they logged in)
+At this point you should really ensure the Mail plugin has been configured correctly on your local application. The mail plugin has been installed as part of the wschat plugin 
+
+https://github.com/vahidhedayati/grails-wschat-plugin/blob/master/build.gradle#L70
+
+
+But needs configuring locally in your application, since the process will attempt to email site admins (users that have logged in to the site and have been given admin privilages when they logged in)
 
 
 So ensure you have configured Mail correctly :
@@ -162,4 +167,3 @@ log4j.main = {
 }
 
 ```
-
