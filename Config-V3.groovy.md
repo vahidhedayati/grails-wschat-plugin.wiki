@@ -179,8 +179,13 @@ wschat.liveChatPerm='admin'  // this is the group of users that livechat belongs
 * auto email with live chat request
 * Not recommended for your use simply because
 * if defaultperm is set to anything than admin 
-* this process will likely fail when hardcoded admin
+* this process will likely fail when hard coded admin
 * attempts to join the actual live chat
+* -----------------------------------------------------------------
+* Remember when this hard coded joins the first chat room
+* they will also be added to the ChatUserDB as part of their login
+* So its best just to configure your BootStrap to add admin members
+* and assign them with an email from when your app starts up.
 */
 //wschat.liveContactEmail='youremail@gmail.com' // this is the hard coded live chat email 
 //wschat.liveChatUsername='masterv'  // this is the nickname upon them joining a live request
