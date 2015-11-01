@@ -141,6 +141,10 @@ So it converts the chat screen message to PM and then from PM back to chat scree
 
 Meanwhile the moment the user clicked liveChat an email was triggered to the admin group to ask someone to come and help them
 
+The process is many 2 one, the messages sent from the main chat window of the admin interface would actually then be a broadcast to all end users connected in that liveChat room. Since we are expecting many users to one chat room, the rules to send messages back should ensure the admin always uses LIVECHAT PM window.
+
+There is also an additional liveChat PM added to the list of options that appears under a given chat room user for the admin interface of liveChat.
+
 
 Please review [Email Notifications](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/Email-Notifications)
 
