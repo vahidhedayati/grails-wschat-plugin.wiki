@@ -4,6 +4,8 @@
 
 9. [Video 1.24 Chat BOT now working in chat rooms, returning responses and banning/kicking users](https://www.youtube.com/watch?v=jUm7QrQhpTk)
 
+10. [Video 1.25/3.0.4 LiveChat (1 room multiple users with 1 admin interacting with all) ](https://www.youtube.com/watch?v=udbOq6fiD9o)
+
 
 ### Chat Bot in main chat rooms:
 ```groovy
@@ -33,16 +35,123 @@ The process to look up input output would suite something like (if you registere
  * ChatBadWords.findOrSaveWhere(input:'bastard', output: '/banuser', duration: 1  ,period: 'months')
 ```
 
-#### 1.24 Live chat:
+#### 1.24 One-To-One Live chat:
 ```gsp
 <chat:customerChatButton user="${session.user}"/>
 <!-- OR -->
 <chat:customerChatButton />
 
 ```
+To access the actual popup chat directly through your own calls you need to have a method of calling a gsp that renders this tag:
+
+```
+<chat:customerChat />
+<chat:customerChat user="${params.user}" />
+<chat:customerChat user="${params.user}" roomName="${params.room }" />
+<chat:customerChat user="${params.user}" roomName="${params.room }" name="Users actualName"/>
+<chat:customerChat user="${params.user}" roomName="${params.room }" name="Users actualName"  emailAddress="users@email.com" />
+```
+
+#### 1.25 Many-To-One Live chat:
+```gsp
+
+```
+<chat:liveChat />
+<chat:liveChat user="${params.user}" />
+<chat:liveChat user="${params.user}" roomName="${params.room }" />
+<chat:liveChat user="${params.user}" roomName="${params.room }" name="Users actualName"/>
+<chat:liveChat user="${params.user}" roomName="${params.room }" name="Users actualName"  emailAddress="users@email.com" />
+```
+
 If  user is not defined it will default their username to be Guest{sessionID} so their username will default to something like: GuestH5d4F9SDF943JGFHSD9DS  
 
-Config
+With the two methods above liveChat and customerChat, these both directly load up the popup live chat window.
+
+
+When this is passed to the [liveChat tagLib:](
+https://github.com/vahidhedayati/grails-wschat-plugin/blob/master/grails-app/taglib/grails/plugin/wschat/WsChatTagLib.groovy#L202)
+```
+ChatCustomerBooking ccb = wsChatBookingService.saveCustomerBooking(bean)
+```
+
+That uses details will now also include their name and their email address stored on the  ChatCustomerBooking DB table. 
+
+As I mentioned those two fields are what the BOT collects on the older/existing liveChat system.
+
+You could do the same trick with 
+```
+<chat:customerChat user="${params.user}" roomName="${params.room }"
+  name="Users actualName"  emailAddress="users@email.com" />
+```
+
+And it would have the same effect. In the case of customerChat where it has a BOT. The BOT would then return: you are an existing user how can I help you.....
+
+####Differences between One-To-One and Many-To-One.
+
+### One-to-One <chat:customerChat ...
+-----------------------------
+One-To-One was the original idea developed, the process flow is as follows:
+
+> User triggers a customerChat request and would really require to join a randomly generated roomName.
+
+> The user joins the room and at the same time a clientSide BOT is created and sent to the room
+
+> If the users details already exist in ChatCustomerBooking then, bot suggests that it knows of the user and returns how it can help the user.
+
+> If user inputs information it will try to match it against ChatAI table and return a response - The liveChat system is not tuned into BadWords. So if they type in rude text they will not be kicked off.
+
+> If the user is unknown and the configuration items below has been configured to ask user questions
+
+> the bot would then ask for users name/email upon response from user it would validate email.
+
+> If email does not appear to be valid user will be repeatedly asked for their email and BOT will just pester with that 
+
+> Meanwhile regardless of if user was existing / has validated or still has invalid email an email has been triggered to the admin group to ask them to come and join this user in the live chat session.
+
+The process is one 2 one, the messages sent from the main chat window would only be sent to end user since we are expecting 1 chat room per live chat request/transaction.
+
+Please review [Email Notifications](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/Email-Notifications)
+
+
+### Many-to-One <chat:liveChat ...
+-----------------------------
+
+liveChat is a new taglib created from a concept discussed [Issue 9](https://github.com/vahidhedayati/grails-wschat-plugin/issues/9#issuecomment-152144013)
+
+The principal difference is that the admin can be in one room where multiple users in that room message in the room but only receive messages bound for them back.
+
+How it works was by implementing a message converting system where by an end users message appears as a private Message for the admin user(s) and the admin's reply is then sent but checked for originating sender and only responded to their chat screen.
+
+Process is as follows:
+
+> User triggers a liveChat request and would really be their username/or random if you have none so don't provide it, but designated to probably 1 room or possibly multi rooms if you have multiple admins monitoring different designated rooms.
+
+> Upon triggering, if there is already an admin member in live Chat the user is notified and they can type their message.
+
+> If there is no admin, their input area and send button are disabled and they are told to wait for a member of staff.
+
+> When member of staff joins the end uses is informed and their input area/send button is activated.
+
+> When user messages the users message is converted to /lc which is a rewrite of /pm. This gets sent to Admin as a Private Message and pops up like a pm as seen on existing chat Private messaging.
+
+> When admin responds the message is then checked against who send admin the message and the websocket client is found through their username in that room and sent the message back on their main chat screen.
+
+> liveChat tag has muted all joined/left room messages since in this model many users can share the same room but they should not know that they are all actually in that 1 room. Don't give the game away right..
+
+
+So it converts the chat screen message to PM and then from PM back to chat screen message.
+
+Meanwhile the moment the user clicked liveChat an email was triggered to the admin group to ask someone to come and help them
+
+
+Please review [Email Notifications](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/Email-Notifications)
+
+### New LiveChatRooms in admin cog option
+
+As part of 1.25 3.0.4 release under the main chat window when an admin user logs into chat, they should see a cog above the chat room. In the cog you will see live chat rooms. Clicking this will show if there are any active live chat request with X or Tick to show if a member of staff/admin is already in that room.
+
+
+##Configuration for liveChat/ChatRoom Bot
 ```groovy
 wschat.liveChatAssistant='assistant' // the chat client assistant name.. so if userx requests chat .. userx_assistant = this what this is . 
 wschat.liveChatPerm='admin'  // this is the group of users that livechat belongs to and if those uses have an email address in profile they will also be emailed
@@ -72,98 +181,4 @@ As described in video 8, the customerChatButton is far from secure, for a more s
         </g:form>
 </g:else>
 ```
-
-
-#Additional information
--------------
-
-
-LiveChat - When live bot connects to end user:
-
-
-At this point you should really ensure the Mail plugin has been configured correctly on your local application. The mail plugin has been installed as part of the wschat plugin 
-
-https://github.com/vahidhedayati/grails-wschat-plugin/blob/master/build.gradle#L70
-
-
-But needs configuring locally in your application, since the process will attempt to email site admins (users that have logged in to the site and have been given admin privilages when they logged in)
-
-
-So ensure you have configured Mail correctly :
-
-
-http://gpc.github.io/grails-mail/guide/2.%20Configuration.html
-
-
-Do a test from your own controller - ensure you can send a dummy mail to your self, then look at using this chat feature and also then ensure you have added the extra config:
-
-```
-wschat.liveChatPerm='admin'  // this is the group of users that livechat belongs to and if those uses have an email address in profile they will also be emailed
-wschat.liveContactEmail='me@myemail.com' // this is the hard coded live chat email
-wschat.liveChatUsername='Me '  // this is the nickname upon them joining a live request
-wschat.liveContactName='Me Me'  // this is the person that email title is set to
-```
-
-
-What is going on well lets look up the message in the code base:
-
-
-https://github.com/vahidhedayati/grails-wschat-plugin/search?utf8=%E2%9C%93&q=attempting+to+retrieve+a+member+of+staff+for+you
-
-https://github.com/vahidhedayati/grails-wschat-plugin/search?botLiveMessage
-
-https://github.com/vahidhedayati/grails-wschat-plugin/blob/master/grails-app/services/grails/plugin/wschat/auth/WsChatAuthService.groovy
-
-
-
-It ends up in :
-
-https://github.com/vahidhedayati/grails-wschat-plugin/blob/master/grails-app/services/grails/plugin/wschat/auth/WsChatAuthService.groovy#L130
-
-```
-chatClientListenerService.sendDelayedMessage(currentSession, message,1000)
-
-```
-
-so on line 129 you could do 
-
-```
-println "Messaging to admin :  ${message}"
-
-```
-
-You would see what is going on 
-
-
-
-
-You should alternatively be able to see your debug messages if you enable debug /error messages in your logj config:
-
-
-https://github.com/vahidhedayati/testwschat/blob/035e87d49cb308f421a2b3d04edf1f6357713ea7/grails-app/conf/Config.groovy#L107-L120
-```
-log4j.main = {
-    // Example of changing the log pattern for the default console appender:
-    //
-    //appenders {
-    //    console name:'stdout', layout:pattern(conversionPattern: '%c{2} %m%n')
-    //}
-
-	
-	error 'grails.plugin.wschat'  //capture wschat errors
-	debug 'grails.plugin.wschat' //capture wschat debug 
-    error  'org.codehaus.groovy.grails.web.servlet',        // controllers
-           'org.codehaus.groovy.grails.web.pages',          // GSP
-           'org.codehaus.groovy.grails.web.sitemesh',       // layouts
-           'org.codehaus.groovy.grails.web.mapping.filter', // URL mapping
-           'org.codehaus.groovy.grails.web.mapping',        // URL mapping
-           'org.codehaus.groovy.grails.commons',            // core / classloading
-           'org.codehaus.groovy.grails.plugins',            // plugins
-           'org.codehaus.groovy.grails.orm.hibernate',      // hibernate integration
-           'org.springframework',
-           'org.hibernate',
-           'net.sf.ehcache.hibernate',
-		   'grails.plugin.wschat'  //capture wschat errors
-}
-
-```
+[Additional information on liveChat](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/liveChat-Additional-info)
