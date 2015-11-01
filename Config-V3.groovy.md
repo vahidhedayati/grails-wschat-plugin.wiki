@@ -1,8 +1,6 @@
-For a very basic test across two pc's on my lan I was running this configuration: Please note configuration now kept in application.groovy:
-
 # Config.groovy variables required:
 
-Configure properties by adding following to grails-app/conf/Config.groovy under the "wschat" key:
+Configure properties by adding following to grails-app/conf/Application.groovy under the "wschat" key:
 
 ```groovy
 
