@@ -214,3 +214,5 @@ As described in video 8, the customerChatButton is far from secure, for a more s
 </g:else>
 ```
 [Additional information on liveChat](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/liveChat-Additional-info)
+
+[Adding admin accounts to bootstrap and configuring email](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/Creating-admin-accounts)
