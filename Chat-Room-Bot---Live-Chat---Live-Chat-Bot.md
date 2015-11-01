@@ -44,7 +44,7 @@ The process to look up input output would suite something like (if you registere
 ```
 To access the actual popup chat directly through your own calls you need to have a method of calling a gsp that renders this tag:
 
-```
+```gsp
 <chat:customerChat />
 <chat:customerChat user="${params.user}" />
 <chat:customerChat user="${params.user}" roomName="${params.room }" />
@@ -54,8 +54,6 @@ To access the actual popup chat directly through your own calls you need to have
 
 #### 1.25 Many-To-One Live chat:
 ```gsp
-
-```
 <chat:liveChat />
 <chat:liveChat user="${params.user}" />
 <chat:liveChat user="${params.user}" roomName="${params.room }" />
