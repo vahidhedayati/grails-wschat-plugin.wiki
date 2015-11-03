@@ -1,6 +1,17 @@
 
 # Version info
 ```
+1.26: il8n support started with il8n.gsp to help you decide to label things.
+              Live chat bot monitoring added. New look with bootstrap menu bar
+              fixed video box, only webcam status was removed now any item file/rtc etc will clear 
+              status when closed. 
+              usermenu.js has been re-written and repetitive html generation removed.
+              lots more can't recall.
+
+              May have a bug with socket connection url. it complained as it is now under 3.. 
+
+1.25: Released livechat alternative where 1 admin can talk to multiple end users, no bot in this model.
+
 1.24-SNAPSHOT3 : UI - gsp / stylesheet updates. Added navbar items so rooms and users/friend list will appear as toggle buttons under smaller screens i.e. phones.
  
 1.24-SNAPSHOT2 : A few new issues were introduced after adding chat bot to main chat rooms.
