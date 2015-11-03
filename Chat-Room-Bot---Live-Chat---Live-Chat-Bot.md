@@ -1,6 +1,3 @@
-
-(https://www.youtube.com/watch?v=udbOq6fiD9o)
-
 [ChatBot](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/ChatBot)
 
 [one to one live chat](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/One-To-One-Live-Chat)
