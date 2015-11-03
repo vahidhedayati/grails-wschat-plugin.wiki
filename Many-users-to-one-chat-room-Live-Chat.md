@@ -1,4 +1,6 @@
-10. [Video 1.25/3.0.4 LiveChat (1 room multiple users with 1 admin interacting with all)(https://www.youtube.com/watch?v=udbOq6fiD9o)
+10. [Video 1.25/3.0.4 LiveChat 1 room multiple users with 1 admin interacting with all](https://www.youtube.com/watch?v=udbOq6fiD9o)
+
+
 #### 1.25 Many-To-One Live chat:
 ```gsp
 <chat:liveChat />
