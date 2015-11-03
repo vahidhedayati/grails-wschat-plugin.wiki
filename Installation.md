@@ -1,3 +1,6 @@
+ Websocket chat can be incorporated to an existing grails app running ver 2.3>+. Supports both resource (pre 2.4) /assets (2.4+) based grails sites.
+
+
 ###### Plugin will work with tomcat 7.0.54 + (inc. 8) running java 1.7+
 If you are using Grails 2.3X please check your BuildConfig.groovy and ensure you have tomcat set to 7.0.55, refer to https://github.com/vahidhedayati/grails-wschat-plugin/issues/5:
 
