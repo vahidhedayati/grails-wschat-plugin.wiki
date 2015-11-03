@@ -18,3 +18,20 @@ To access the actual popup chat directly through your own calls you need to have
 <chat:customerChat user="${params.user}" roomName="${params.room }" name="Users actualName"/>
 <chat:customerChat user="${params.user}" roomName="${params.room }" name="Users actualName"  emailAddress="users@email.com" />
 ```
+
+
+###Making your own button
+which is what the first call is doing insecurely
+
+```gsp
+<g:if test="${params.chat}">
+        we have params
+        <chat:customerChat user="myuser" />
+</g:if>
+<g:else>
+        <g:form name="something" action="livechat">
+                <g:hiddenField name="chat" value="yes"/>
+                <g:submitButton name="Chat" value="chat"/>
+        </g:form>
+</g:else>
+```
