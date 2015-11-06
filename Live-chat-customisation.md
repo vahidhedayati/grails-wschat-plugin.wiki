@@ -31,14 +31,8 @@ Here is the other example where controller is passing map to views and use selec
 
 ```
 def livechat2() {
-		//List colours=['blackyellow','redblack','blackred', 'orangeblack','whiteblack']
-		Map colours=[:]
-		colours.blackyellow=["background":"black","color":"yellow"]
-		colours.redblack=["background":"red","color":"black"]
+		List colours=['blackyellow','redblack','blackred', 'orangeblack','whiteblack']
 		
-		colours.blackred=["background":"black","color":"red"]
-		colours.orangeblack=["background":"orange","color":"black"]
-		colours.whiteblack=["background":"white","color":"black"]
 		[colours:colours]
 		
 	}
@@ -69,17 +63,17 @@ g:form method="post" action="livechat3">
 
 <br>
 <label>Select Inactive Title style</label>
-<g:select name="inactiveLCTitle" from="${colours.entrySet()}"   optionKey="key" optionValue="key" />
+<g:select name="inactiveLCTitle" from="${colours}"  />
 
 <label>Select Inactive Body style</label>
-<g:select name="inactiveLCBody" from="${colours.entrySet()}"   optionKey="key" optionValue="key" />
+<g:select name="inactiveLCBody" from="${colour}" />
 
 <br>
 <label>Select Active Title style</label>
-<g:select name="activeLCTitle"from="${colours.entrySet()}"   optionKey="key" optionValue="key" />
+<g:select name="activeLCTitle"from="${colours}" />
 
 <label>Select Active Body style</label>
-<g:select name="activeLCBody" from="${colours.entrySet()}"   optionKey="key" optionValue="key" />
+<g:select name="activeLCBody" from="${colours}" />
 
 	<br>
 <g:submitButton name="LiveChat Me There"/>
