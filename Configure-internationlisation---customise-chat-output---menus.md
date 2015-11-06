@@ -164,5 +164,14 @@ wschat.remove.room.label=Remove a Room DOH
 wschat.conference.name.label=Conference Name
 wschat.user.permission.label=Permission DOH
 wschat.user.banned=user {0} is banned being disconnected DOH
-wschat.user.already.loggedin={0} is already loggged in to {1}, action denied
+wschat.user.already.loggedin={0} is already loggged in to {1}, action denied DOH
+
+
+
+wschat.feel.free.ask=Feel free to ask a question and maybe the bot can help whilst you are waiting DOH
+wschat.please.wait=Please wait DOH
+wschat.bot.greetings=Greetings {0}! you appear to be an existing user {1} DOH
+wschat.bot.ask.email=Thanks {0}, just in case we get cut off what is your email? DOH
+wschat.bot.email.issue=Thanks {0}, I could not verify email {1} can you try again? DOH
+wschat.bot.got.email=Thanks {0}, I have {1} as your email now {2} DOH
 ```
