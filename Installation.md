@@ -16,8 +16,7 @@ This plugin will not work on grails app older than 2.3. Since tomcat:7.054/7.055
 	compile ":wschat:1.25"
 ```
 
-##### This is the codebase for grails 2.X
-
+[codebase for grails 2.X](https://github.com/vahidhedayati/grails-wschat-plugin/tree/grails2)
 
 ###### Dependency (Grails 3.X) :
 ```groovy
