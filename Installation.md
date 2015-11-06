@@ -13,14 +13,14 @@ This plugin will not work on grails app older than 2.3. Since tomcat:7.054/7.055
 
 ###### Dependency (Grails 2.3+) :
 ```groovy
-	compile ":wschat:1.25"
+	compile ":wschat:1.27"
 ```
 
 [codebase for grails 2.X](https://github.com/vahidhedayati/grails-wschat-plugin/tree/grails2)
 
 ###### Dependency (Grails 3.X) :
 ```groovy
-	compile "org.grails.plugins:wschat:3.0.4"
+	compile "org.grails.plugins:wschat:3.0.6"
 ```
 
 [codebase for grails 3.X](https://github.com/vahidhedayati/grails-wschat-plugin/)
