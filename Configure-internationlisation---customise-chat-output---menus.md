@@ -4,6 +4,12 @@
 
 update your messages.properties with what ever you wish to display for these labels, I added the homer label in order to ensure I was hitting my local messages.properties file
 
+[Also check out these other configuration items the configure the content displayed](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/WsChat-Config.groovy-customisation-of-text)
+
+
+[As well as changing/customising emails, not tried it](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/Email-Template-Override)
+
+
 ```
 wschat.kick.label=You been kicked DOH
 wschat.ban.label=Ban DOH
