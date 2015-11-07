@@ -4,6 +4,12 @@
 
 [many users to one admin live chat](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/Many-users-to-one-chat-room-Live-Chat)
 
+
+[Customise fonts chat output through css](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/Customise-fonts-chat-output-through-css)
+
+[LiveChat with customised liveChat titleBar and body look.](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/Live-chat-customisation)
+
+
 [Difference between one to one and one to many live chat](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/Difference-between-one-to-one-and-one-to-many-live-chat)
 
 [monitoring live chat](https://github.com/vahidhedayati/grails-wschat-plugin/wiki/Monitoring-Live-Chat)
