@@ -9,6 +9,7 @@ wschat.frontend = '_frontend'
 wschat.botMessage = 'Greetings I am the room bot'
 wschat.liveChatTitle ='Customer Chat'
 wschat.botLiveMessage = 'Welcome, this is an automated message, attempting to retrieve a member of staff for you. Please wait'
+wschat.enableUsersMessage= 'A member of staff has joined'
 wschat.hostname = 'localhost:8080'
 wschat.appName = 'yes'
 wschat.frontenduser = '_frontend
