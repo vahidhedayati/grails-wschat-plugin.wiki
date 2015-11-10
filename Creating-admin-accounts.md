@@ -24,7 +24,7 @@ class BootStrap {
 		def adminRole = new ChatRole('ROLE_ADMIN').save()
 		def userRole = new ChatRole('ROLE_USER').save()
 
-		def testUser = new ChatAuth('me', 'password').save()
+		def testUser = new ChatAuth('admin', 'password').save()
 
 		ChatAuthChatRole.create testUser, adminRole, true
 		ChatAuthChatRole.create testUser, userRole, true
