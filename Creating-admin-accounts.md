@@ -37,7 +37,7 @@ class BootStrap {
 	}
     def destroy = {
     }
-	void addUser(String username) {
+	void addUser(String username, String email) {
 		ChatUser user
 		ChatPermissions perm
 		String defaultPermission = 'admin'
