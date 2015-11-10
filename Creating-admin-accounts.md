@@ -1,39 +1,65 @@
-
-##### Creating admin accounts, in your bootstrap.groovy add something like this:
-
-```groovy
-import grails.plugin.wschat.ChatPermissions
-import grails.plugin.wschat.ChatUser
-import grails.plugin.wschat.ChatUserProfile
+```
+import grails.plugin.wschat.*
 
 class BootStrap {
-    def init = { servletContext ->		
 
-                //Add admin group
-		def perm=ChatPermissions.findOrSaveWhere(name: 'admin').save(flush:true)
+    def init = { servletContext ->
+		//testing variation for most relevance picking
+		ChatAI.findOrSaveWhere(input:'contact number', output: '0800 123456' )
+		ChatAI.findOrSaveWhere(input:'opening hours', output: 'Opening hours are 9 - 5' )
+		ChatAI.findOrSaveWhere(input:'opening days', output: 'Opening days are Mon-Fri' )
+		ChatAI.findOrSaveWhere(input:'opening person', output: 'Opening person is Sam' )
+		ChatAI.findOrSaveWhere(input:'opening person drives', output: 'Some car' )
+		ChatAI.findOrSaveWhere(input:'opening hours on a sunday', output: 'Not open on sunday' )
+		ChatAI.findOrSaveWhere(input:'weekdays', output: 'Do you mean which days are week days? This would be Monday to Friday' )
+		
+	//	ChatAI.findOrSaveWhere(input:'kickbot', output: 'close_connection' )
+		
+		ChatBadWords.findOrSaveWhere(input:'poo', output: '/kickuser' )
+		//minutes months hours years days
+		ChatBadWords.findOrSaveWhere(input:'pants', output: '/banuser', duration: 1  ,period: 'minutes')
+		ChatBadWords.findOrSaveWhere(input:'bastard', output: '/banuser', duration: 1  ,period: 'months')
 
-                //Add user firefox and bind to admin group set ChatUser object to be called ff
-		def ff=ChatUser.findOrSaveWhere(username:'firefox', permissions:perm).save(flush:true)
+		//Spring security configuration to add me as a user and admin role
+		def adminRole = new ChatRole('ROLE_ADMIN').save()
+		def userRole = new ChatRole('ROLE_USER').save()
 
-                //Add user chrome and bind to admin group set ChatUser object to be called c
-		def c=ChatUser.findOrSaveWhere(username:'chrome', permissions:perm).save(flush:true)
-                
-		/*
-		* First 3 are sufficient but if you are testing features such as liveChat
-		* or room Bookings then ensure you add the users email address to their profile
-		* this will then mean the plugin will pick them up to be emailed when emails are
-		* triggered under liveChat or Chat room Bookings
-		*/
+		def testUser = new ChatAuth('me', 'password').save()
 
-		//Add users profile information and set email address for ChatUser object c(Chrome)
-		ChatUserProfile.findOrSaveWhere(chatuser:c, email:'actualEmail@gmail.com').save(flush:true)
-
-		//Add users profile information and set email address for ChatUser object ff(firefox)
-		ChatUserProfile.findOrSaveWhere(chatuser:ff, email:'actualEmail@firefox.com').save(flush:true)
+		ChatAuthChatRole.create testUser, adminRole, true
+		ChatAuthChatRole.create testUser, userRole, true
 
 
-    }
+		addUser('admin','test@test.com')
+		addUser('admin1','test1@test.com')
+		addUser('admin2','test2@test.com')
+
+	}
     def destroy = {
     }
+	void addUser(String username) {
+		ChatUser user
+		ChatPermissions perm
+		String defaultPermission = 'admin'
+		if (defaultPermission) {
+			perm = ChatPermissions.findByName(defaultPermission)
+			perm = perm ? perm : new ChatPermissions(name: defaultPermission).save(flush: true)
+			user = ChatUser.findByUsername(username)
+			if (!user) {
+				def addlog = addLog()
+				user = new ChatUser(username: username, permissions: perm, log: addlog, offlog: addlog).save(flush:true)
+			}
+			ChatUserProfile.findOrSaveWhere(chatuser:user, email:"${email}").save(flush:true)
+		}
+
+	}
+
+	private ChatLog addLog() {
+		ChatLog logInstance = new ChatLog(messages: [])
+		if (!logInstance.save()) {
+			log.debug "${logInstance.errors}"
+		}
+		return logInstance
+	}
 }
 ```
