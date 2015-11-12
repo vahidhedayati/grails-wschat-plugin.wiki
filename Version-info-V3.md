@@ -1,6 +1,13 @@
 Version Information for grails 3:
 
 ```
+3.0.9:    Added spring security please refer to config changes and creating admin accounts
+3.0.8
+
+3.0.7
+
+3.06 
+
 3.0.5 / 1.26: il8n support started with il8n.gsp to help you decide to label things.
               Live chat bot monitoring added. New look with bootstrap menu bar
               fixed video box, only webcam status was removed now any item file/rtc etc will clear 
