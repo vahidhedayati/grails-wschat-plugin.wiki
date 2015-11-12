@@ -1,6 +1,6 @@
 # Config.groovy variables required:
 
-Configure properties by adding following to grails-app/conf/Application.groovy under the "wschat" key:
+Configure properties by adding following to grails-app/conf/application.groovy under the "wschat" key:
 
 ```groovy
 
@@ -248,48 +248,3 @@ wschat.addAppName
 wschat.app.id
 wschat.autocomplete
 wschat.botLiveMessage
-wschat.botMessage
-wschat.camtimeout
-wschat.db.booking
-wschat.dbstore
-wschat.dbstore_pm_messages
-wschat.dbstore_room_messages
-wschat.dbstore_user_messages
-wschat.debug
-wschat.defaultperm
-wschat.disable.login
-wschat.emailFrom
-wschat.enable_AI
-wschat.enable_Chat_AI
-wschat.enable_Chat_BadWords
-wschat.enable_Chat_Bot
-wschat.frontend
-wschat.frontenduser
-wschat.heading
-wschat.hostname
-wschat.iceservers
-wschat.liveChatAskEmail
-wschat.liveChatAskName
-wschat.liveChatAssistant
-wschat.liveChatNameMessage
-wschat.liveChatPerm
-wschat.liveChatPerm?
-wschat.liveChatTitle
-wschat.liveChatUsername
-wschat.liveContactEmail
-wschat.liveContactName
-wschat.mail
-wschat.offline_pm
-wschat.room
-wschat.rooms
-wschat.send.joinroom
-wschat.send.leaveroom
-wschat.send.userList
-wschat.showtitle
-wschat.storeForFrontEnd
-wschat.store_live_messages
-wschat.stunServers
-wschat.timeout
-wschat.title
-
-```
