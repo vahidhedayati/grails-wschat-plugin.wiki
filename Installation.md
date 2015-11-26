@@ -50,8 +50,13 @@ I attempted to go lower and added websocket as a dependency, the next issue hit 
 
 
 
-#### Grails 3 Spring Boot:
+#### Grails 3 Spring Boot / Running in tomcat Production:
+
 With grails 3 and introduction of spring boot, there is no longer a tomcat defined in your build.gradle instead the chat websocket listeners are activated through spring boot. This also means if you are planning to run in production that you should think about producing a jar file and doing java -jar your_app.jar instead of looking to produce a .war file to drop into tomcat.
 
-This relates to this specific plugin/project since it is adding extra stuff to spring boot start up process which will not be activated if final product is a war file being run in tomcat.
+[grails-3-0-9-websocket-404-error](http://stackoverflow.com/questions/33914793/grails-3-0-9-websocket-404-error?noredirect=1#comment55599006_33914793)
+Thanks to [Akiong](https://github.com/akiong) and gryphonest :+1: 
 
+> get this answer from grails.slack.com gryphonest: this might not be your problem, but we had some issues deploying a websocket-enabled app (Grails 3.0.9, Tomcat 7) simply because the websocket connection was configured to connect at the root context. Which worked under grails run-app, because the app was running as localhost:[port]/, but failed on Tomcat because the app was deployed as server:[port]/[​*appname*​]/(edited) ​[9:11] We just changed our tomcat config to deploy the WAR file to the root context and it works fine now
+
+This is what needs to be done to get it to work in tomcat production for a grails 3 app.
