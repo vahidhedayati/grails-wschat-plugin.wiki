@@ -1,7 +1,11 @@
 Version Information for grails 3:
 
 ```
-3.0.10:   Spring security feature added in 3.0.9 did not work well in production. Now fixed and tested in production.  Refer to https://github.com/vahidhedayati/grails-wschat-plugin/blob/master/grails-app/conf/application.groovy  Copy contents of that file to local apps application.groovy and enable this  wschat.enableSecurity='false' and set to true if you wish to enable spring security on your app for the chat segment.
+3.0.10:   Spring security feature added in 3.0.9 did not work well in production. 
+Now fixed and tested in production.  Refer to https://github.com/vahidhedayati/grails-wschat-plugin/blob/master/grails-app/conf/application.groovy  
+Copy contents of that file to local apps application.groovy and enable this 
+ wschat.enableSecurity='false' and set to true if you wish to 
+enable spring security on your app for the chat segment.
 
 3.0.9:    Added spring security please refer to config changes and creating admin accounts
 3.0.8
