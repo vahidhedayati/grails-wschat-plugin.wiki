@@ -10,10 +10,17 @@
 
 [codebase for grails 2.X](https://github.com/vahidhedayati/grails-wschat-plugin/tree/grails2)
 
-###### Dependency (Grails 3.X) :
+###### Dependency (Grails 3.0) :
 ```groovy
-	compile "org.grails.plugins:wschat:3.0.10"
+	compile "org.grails.plugins:wschat:3.0.11"
 ```
+
+###### Dependency (Grails 3.1.1) :
+```groovy
+	compile "org.grails.plugins:wschat:3.0.12"
+```
+
+
 
 [codebase for grails 3.X](https://github.com/vahidhedayati/grails-wschat-plugin/)
 
