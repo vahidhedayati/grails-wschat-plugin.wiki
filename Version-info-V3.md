@@ -2,7 +2,7 @@ Version Information for grails 3:
 
 ```
 
-3.0.13:  Secure websocket wss:// now supported
+3.0.13:  Secure websocket wss:// now supported. Refer to https://github.com/vahidhedayati/grails-wschat-plugin/wiki/3.0.13---wss-secure-connection
 
 3.0.12:  Build of plugin to work with grails 3.1.1
 
