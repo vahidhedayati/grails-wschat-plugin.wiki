@@ -1,6 +1,13 @@
 Version Information for grails 3:
 
 ```
+
+3.0.13:  Secure websocket wss:// now supported
+
+3.0.12:  Build of plugin to work with grails 3.1.1
+
+3.0.11:  Spring seucrity fixed and working
+
 3.0.10:   Spring security feature added in 3.0.9 did not work well in production. 
 Now fixed and tested in production.  Refer to https://github.com/vahidhedayati/grails-wschat-plugin/blob/master/grails-app/conf/application.groovy  
 Copy contents of that file to local apps application.groovy and enable this 
