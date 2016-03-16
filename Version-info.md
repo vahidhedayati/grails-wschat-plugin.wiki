@@ -1,6 +1,21 @@
 
 # Version info
 ```
+1.30:  #20 Fixed pagination issue around users. Fixed the UI of modalbox - 
+       Expanded to full screen nicer colours.
+       Fixed repeated userList menu to use 1 menu for all iterations. Neat!
+       Added Delete functionality to the user listing menu option:
+         This now removes a user from ChatUser and all of its connected tables
+         and removes user from springSecurity. (This had been asked for previously)
+
+1.29: merged Grails 3 codebase back into two - introduction a new look and all the features up to 3.0.12 of grails 3 plugin including spring security. Fixed issue #19
+
+
+1.28: Removed Auto complete ajax and added boSelecta. I had not considered the extra functionality around email
+      calls done around auto complete. Could have been fixed but lazy and rolled back on later snapshot of 1.28.
+
+
+1.27: Live chat tweaks and ui updates
 1.26: il8n support started with il8n.gsp to help you decide to label things.
               Live chat bot monitoring added. New look with bootstrap menu bar
               fixed video box, only webcam status was removed now any item file/rtc etc will clear 
