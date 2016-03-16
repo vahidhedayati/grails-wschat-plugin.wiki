@@ -1,7 +1,19 @@
 Version Information for grails 3:
 
 ```
+3.0.16: #20 Fixed pagination issue around users. Fixed the UI of modalbox - 
+       Expanded to full screen nicer colours.
+       Fixed repeated userList menu to use 1 menu for all iterations. Neat!
+       Added Delete functionality to the user listing menu option:
+         This now removes a user from ChatUser and all of its connected tables
+         and removes user from springSecurity. (This had been asked for previously)
 
+3.0.15 #19 Issue reported around overlapping pm boxes on grails 2 - merged codebase of 3 with 2 and
+        a user spotted issue in wschat.js. Fixed the issue as well as fixed wss support for tictactoe.
+
+3.014: #17 added wss support so you can now connect using wss://hostname:8443 - 
+       bot does not appear to work with ssl (take a look at my ssl wiki), 
+       if anyone manages to get bot working let me know.
 3.0.13:  Secure websocket wss:// now supported. Refer to https://github.com/vahidhedayati/grails-wschat-plugin/wiki/3.0.13---wss-secure-connection
 
 3.0.12:  Build of plugin to work with grails 3.1.1
