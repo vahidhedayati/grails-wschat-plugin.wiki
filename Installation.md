@@ -5,7 +5,7 @@
 
 ###### Dependency (Grails 2.3+) :
 ```groovy
-	compile ":wschat:1.29"
+	compile ":wschat:1.31"
 ```
 
 [codebase for grails 2.X](https://github.com/vahidhedayati/grails-wschat-plugin/tree/grails2)
@@ -15,9 +15,9 @@
 	compile "org.grails.plugins:wschat:3.0.11"
 ```
 
-###### Dependency (Grails 3.1.1) :
+###### Dependency (Grails 3.1.1+) :
 ```groovy
-	compile "org.grails.plugins:wschat:3.0.12"
+	compile "org.grails.plugins:wschat:3.0.16"
 ```
 
 
