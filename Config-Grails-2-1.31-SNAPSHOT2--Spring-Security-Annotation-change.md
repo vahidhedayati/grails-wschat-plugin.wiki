@@ -17,17 +17,18 @@ grails.plugin.springsecurity.controllerAnnotations.staticRules=[
 ```
 
 This may also be 
-
-```grails.plugin.springsecurity.controllerAnnotations.staticRules = [```
-	```[pattern: '/wsChatAdmin/**',               access: ['ROLE_USER','ROLE_ADMIN]],```
-	```[pattern: '/wsChatAdmin/**',               access: ["ROLE_ADMIN"]],```
-        ```[pattern: '/wsChat/authIndex/**',               access:  ["ROLE_USER","ROLE_ADMIN"]],```
-        ```[pattern: '/wsChat/authChat/**',               access:  ["ROLE_USER","ROLE_ADMIN"]],```
-        ```[pattern: '/wsChat/authLiveChatRooms/**',               access:   ["ROLE_ADMIN"]],```
-        ```[pattern: '/wsChat/authViewUsers/**',               access:   ["ROLE_ADMIN"]],```
-        ```[pattern: '/wsChat/authAddBooking/**',               access:  ["ROLE_ADMIN"]],```
-        ```[pattern: '/wsChat/authJoinLiveChat/**',               access:   ["ROLE_ADMIN"]],```
-        ```[pattern: '/wsChat/authLiveChat/**',               access:  ["ROLE_ADMIN"]],```
-        ```[pattern: '/wsChat/authViewLiveChat/**',               access:   ["ROLE_ADMIN"]],```
-        ```[pattern: '/login/auth',               access:   ["permitAll"]]```
-```]```
+```groovy
+grails.plugin.springsecurity.controllerAnnotations.staticRules = [
+	[pattern: '/wsChatAdmin/**',               access: ['ROLE_USER','ROLE_ADMIN]],
+	[pattern: '/wsChatAdmin/**',               access: ["ROLE_ADMIN"]],
+        [pattern: '/wsChat/authIndex/**',               access:  ["ROLE_USER","ROLE_ADMIN"]],
+        [pattern: '/wsChat/authChat/**',               access:  ["ROLE_USER","ROLE_ADMIN"]],
+        [pattern: '/wsChat/authLiveChatRooms/**',               access:   ["ROLE_ADMIN"]],
+        [pattern: '/wsChat/authViewUsers/**',               access:   ["ROLE_ADMIN"]],
+        [pattern: '/wsChat/authAddBooking/**',               access:  ["ROLE_ADMIN"]],
+        [pattern: '/wsChat/authJoinLiveChat/**',               access:   ["ROLE_ADMIN"]],
+        [pattern: '/wsChat/authLiveChat/**',               access:  ["ROLE_ADMIN"]],
+        [pattern: '/wsChat/authViewLiveChat/**',               access:   ["ROLE_ADMIN"]],
+        [pattern: '/login/auth',               access:   ["permitAll"]]
+]
+```
