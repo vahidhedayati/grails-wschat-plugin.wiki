@@ -15,11 +15,11 @@
 	compile "org.grails.plugins:wschat:3.0.11"
 ```
 
-###### Dependency (Grails 3.1.1+) :
+###### Dependency (Grails 3.1.4+) :
 ```groovy
 	compile "org.grails.plugins:wschat:3.0.16"
 ```
-
+This plugin will not work on Grails 3.1.0~3.1.4. [Read more about issue here](https://github.com/vahidhedayati/grails-wschat-plugin/issues/21#issuecomment-268645175)
 
 
 [codebase for grails 3.X](https://github.com/vahidhedayati/grails-wschat-plugin/)
